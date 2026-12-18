@@ -106,4 +106,14 @@
             <version>1.2.70</version>
         </dependency>
     </dependencies>
+
+    <build>
+        <plugins>
+            <!-- 打包成可直接 java -jar 运行的 SpringBoot 可执行 jar -->
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+            </plugin>
+        </plugins>
+    </build>
 </project>

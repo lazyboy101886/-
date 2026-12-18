@@ -3,9 +3,12 @@ package com.homestay.service;
 
 import com.github.pagehelper.PageHelper;
 import com.github.pagehelper.PageInfo;
+import com.homestay.bean.Homestay;
+import com.homestay.bean.HomestayDetailVO;
 import com.homestay.bean.HomestayVO;
 import com.homestay.bean.Page;
 import com.homestay.mapper.HomestayMapper;
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -27,5 +30,19 @@ public class HomestayServiceImpl implements HomestayService {
         page.setRows(list);
         page.setTotal(info.getTotal());
         return page;
+    }
+
+    @Override
+    public HomestayDetailVO selectDetail(Integer id, String checkInTime) {
+        Homestay homestay = mapper.selectDetail(id);
+        if (homestay == null) {
+            return null;
+        }
+        HomestayDetailVO detailVO = new HomestayDetailVO();
+        //把民宿基础属性拷贝到详情VO中
+        BeanUtils.copyProperties(homestay, detailVO);
+        //查询房型列表（带剩余房间数）
+        detailVO.setRoomTypes(mapper.selectRoomTypeList(id, checkInTime));
+        return detailVO;
     }
 }

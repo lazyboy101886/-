@@ -29,5 +29,51 @@
 
     </select>
 
+    <!-- 民宿详情 -->
+    <select id="selectDetail" resultType="homestay">
+        select
+            id,
+            name,
+            area,
+            address,
+            star_level as starLevel,
+            score,
+            tag,
+            pic,
+            rooms,
+            introduce
+        from
+            homestay
+        where id = #{id}
+    </select>
+
+    <!--
+        房型列表
+        remain 剩余房间数：房型房量 - 入住当天未取消(status != 3)订单占用的房间数
+    -->
+    <select id="selectRoomTypeList" resultType="roomType">
+        select
+            rt.id,
+            rt.hid,
+            rt.name,
+            rt.bed,
+            rt.people,
+            rt.smoke,
+            rt.rooms,
+            rt.present_price as presentPrice,
+            rt.original_price as originalPrice,
+            rt.breakfast,
+            rt.pic,
+            rt.rooms - IFNULL((select sum(o.rooms) from homestay_order o
+                                where o.rtid = rt.id
+                                  and o.check_in_time = #{checkInTime}
+                                  and o.status != 3), 0) as remain
+        from
+            room_type rt
+        where
+            rt.hid = #{hid}
+        order by
+            rt.present_price
+    </select>
 
 </mapper>

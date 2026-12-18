@@ -5,12 +5,25 @@ import {selectList} from "@/api/homestay";
 import {useRouter} from "vue-router";
 const router = useRouter()
 const store  = useCounterStore()
+//把日期格式化为 YYYY-MM-DD
+const formatDate = (date: Date) => {
+  const y = date.getFullYear()
+  const m = (date.getMonth() + 1).toString().padStart(2, '0')
+  const d = date.getDate().toString().padStart(2, '0')
+  return `${y}-${m}-${d}`
+}
+//默认入住日期：明天
+const tomorrow = () => {
+  const date = new Date()
+  date.setDate(date.getDate() + 1)
+  return formatDate(date)
+}
 const params = reactive<any>({
   pageNum: 1, //当前页
   pageSize: 5, //每页记录数
   destination:'济南', //目的地
   rooms:1, //入住房间数
-  checkInTime: '2025-10-28', //入住时间
+  checkInTime: tomorrow(), //入住时间
   keyword:'', //关键字
 })
 //总记录数
@@ -44,6 +57,22 @@ const loadMore = ()=>{
   }
   params.pageNum++
   query()
+}
+//点击查询按钮：重置分页后重新查询
+const search = ()=>{
+  params.pageNum = 1
+  list.value = []
+  query()
+}
+//跳转到民宿详情页，并把当前查询条件带过去
+const toDetail = (h:any)=>{
+  router.push({
+    path: '/detail/' + h.id,
+    query: {
+      checkInTime: params.checkInTime,
+      rooms: params.rooms
+    }
+  })
 }
 const getEvaluate = (score:number)=>{
   if(score==5)
@@ -145,11 +174,7 @@ const getEvaluate = (score:number)=>{
                             placeholder="标签、民宿名称或地表"
                           >
                         </el-col>
-                        <el-col :span="1" class="search-btn" @click.native="()=>{
-                          params.pageNum =1
-                          list = []
-                          query()
-                        }">
+                        <el-col :span="1" class="search-btn" @click.native="search">
                           <el-icon><Search /></el-icon>
                         </el-col>
                     </el-row>
@@ -174,13 +199,13 @@ const getEvaluate = (score:number)=>{
                            <el-col :span="14">
                              <div style="padding-left: 10px">
                                <!--                                   民宿名称  -->
-                               <div style="display: flex;align-items: center;gap:5px">
-                                 <span class="homestay-name">{{h.name}}</span>
-                                 <el-rate class="rate" v-model="h.starLevel" disabled></el-rate>
+                               <div>
+                                 <span class="homestay-name" @click="toDetail(h)">{{h.name}}</span>
                                </div>
-                               <!--                                  地标   -->
-                               <div style="margin: 10px 0 ">
-                                 <span style="width: 280px">{{h.area}}</span>
+                               <!--                                  星级 与 地标   -->
+                               <div style="display: flex;align-items: center;gap:6px;margin: 4px 0 2px">
+                                 <el-rate class="rate" v-model="h.starLevel" disabled></el-rate>
+                                 <span class="area">{{h.area}}</span>
                                </div>
                                <!--                                  标签  -->
                                <div>
@@ -211,7 +236,7 @@ const getEvaluate = (score:number)=>{
                               </span>
                             <el-tag type="warning" size="small"  style="margin:5px 0"
                             >黄金贵宾价</el-tag>
-                            <el-button type="primary">查看详情</el-button>
+                            <el-button type="primary" @click="toDetail(h)">查看详情</el-button>
                           </div>
                        </el-col>
                      </el-row>
@@ -375,7 +400,13 @@ const getEvaluate = (score:number)=>{
   /*民宿列表-星级 */
   .rate{
     display: inline-block;
-    padding-left: 5px;
+    padding-left: 0;
+    height: 20px;
+  }
+  /*民宿列表-地标*/
+  .area{
+    font-size: 13px;
+    color: #666;
   }
   /*民宿列表-标签*/
   .tag{

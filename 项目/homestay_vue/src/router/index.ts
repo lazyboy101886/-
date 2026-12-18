@@ -14,6 +14,12 @@ const router = createRouter({
       path:'/home',
       name: 'Home',
       component: ()=>import('../views/home/index.vue'),
+    },
+    {
+      //民宿详情  /detail/1
+      path:'/detail/:id',
+      name: 'Detail',
+      component: ()=>import('../views/detail/index.vue'),
     }
   ]
 })
