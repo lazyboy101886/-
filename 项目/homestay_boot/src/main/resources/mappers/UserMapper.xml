@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!--   对应 java中的mapper接口-->
+<mapper namespace="com.homestay.mapper.UserMapper">
+
+<!--
+    定义接口中方法对应的sql
+    id 对应mapper中的方法名
+    parameterType 参数类型
+    resultType  返回类型
+                                        com.homestay.bean.User
+                                        user 别名
+  -->
+    <select id="selectByEmail" parameterType="string" resultType="user">
+        select
+             id,
+             username,
+             password,
+             nickname,
+             email,
+             phone,
+             gender
+        from
+            h_user
+        where email = #{email}
+    </select>
+
+
+</mapper>

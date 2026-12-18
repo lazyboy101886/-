@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.homestay.mapper.HomestayMapper">
+
+    <select id="selectList" parameterType="homestayVO" resultType="homestayVO">
+        select
+            id,
+            name,
+            area,
+            address,
+            star_level as starLevel,
+            score,
+            tag,
+            pic,
+            rooms,
+            introduce,
+            (select present_price from room_type where hid = homestay.id ORDER BY present_price limit 1 ) as price
+        from
+            homestay
+        where
+            address like  concat('%',#{destination},'%')
+          and  (rooms - (select IFNULL(sum(o.rooms),0 )  from homestay_order o where hid = homestay.id and check_in_time = #{checkInTime} and status !=3 )) >= #{rooms}
+          <if test="keyword!=null and keyword!=''">
+              and ( name like concat('%',#{keyword},'%') or tag like concat('%',#{keyword},'%') or area like concat('%',#{keyword},'%') )
+          </if>
+
+
+    </select>
+
+
+</mapper>

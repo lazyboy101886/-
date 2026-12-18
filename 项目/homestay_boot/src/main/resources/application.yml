@@ -1,0 +1,38 @@
+server:
+  port: 9000    #当前项目的端口号
+spring:
+  datasource:
+   # driver-class-name: com.mysql.jdbc.Driver  5.0
+    driver-class-name: com.mysql.cj.jdbc.Driver # 8.0
+    url: jdbc:mysql://localhost:3306/homestay?serverTimezone=Asia/Shanghai&useSSL=false
+    username: root
+    password: etoak #改成你自己的密码 0开头的 需要加单引号 '0xxxxx'
+  mail:
+    # 邮箱网址
+    host: smtp.qq.com
+    # 发送者邮箱号
+    username: 1508138207@qq.com
+    # 授权码
+    password: doiyzmethyxyhgee
+    properties:
+     mail:
+      smtp:
+        ssl:
+          enable: true
+
+  servlet:
+    multipart:
+      enabled: true #是否启用http上传处理
+      max-file-size: 500MB #设置单个文件最大长度
+      max-request-size: 500MB #最大请求文件的大小
+
+mybatis:
+  type-aliases-package: com.homestay.bean #设置实体类别名
+  mapper-locations: classpath:mappers/*.xml #设置mapper.xml 存放地址
+
+file:
+  uploadPath: D:\uploadPath\homestay  #上传服务器的真实路径
+  staticAccessPath:   /files/ #前端访问的映射地址
+
+
+

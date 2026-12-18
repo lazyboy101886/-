@@ -1,0 +1,2 @@
+//测试分页查询民宿列表
+http://localhost:9000/homestay/selectList?destination=济南&checkInTime=2025-10-28&rooms=7&pageNum=1&pageSize=5
